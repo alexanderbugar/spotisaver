@@ -1,0 +1,140 @@
+#!/bin/bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+
+configuration="${1:-debug}"
+case "$configuration" in
+    debug|release) ;;
+    *) echo "Usage: bash Scripts/build [debug|release]" >&2; exit 2 ;;
+esac
+
+work="$root/.build"
+mkdir -p "$work/module-cache"
+export CLANG_MODULE_CACHE_PATH="$work/module-cache"
+
+sdk="$(xcrun --sdk macosx --show-sdk-path)"
+sdk_version="$(xcrun --sdk macosx --show-sdk-version)"
+arch="$(uname -m)"
+min_macos="15.0"
+
+echo "==> Building SpotiSaver.app ($configuration, $arch)..."
+swift_args=(
+    --scratch-path "$work/swift"
+    --disable-sandbox
+    --sdk "$sdk"
+    -c "$configuration"
+    -Xlinker -platform_version -Xlinker macos -Xlinker "$min_macos" -Xlinker "$sdk_version"
+)
+swift build "${swift_args[@]}"
+app_bin="$(swift build "${swift_args[@]}" --show-bin-path)/SpotiSaver"
+
+echo "==> Building SpotiSaver.saver Mach-O bundle ($configuration, $arch)..."
+saver_staging="$work/SpotiSaver.saver"
+rm -rf "$saver_staging"
+mkdir -p "$saver_staging/Contents/MacOS" "$saver_staging/Contents/Resources"
+cp "$root/Packaging/Saver-Info.plist" "$saver_staging/Contents/Info.plist"
+
+opt_flag="-Onone"
+if [[ "$configuration" == "release" ]]; then
+    opt_flag="-O"
+fi
+
+# Compile SpotiSaverCore + SpotiSaverBundle directly into a self-contained MH_BUNDLE
+# with zero external @rpath dependencies so legacyScreenSaver loads it reliably anywhere.
+xcrun swiftc \
+    -swift-version 6 \
+    "$opt_flag" \
+    -sdk "$sdk" \
+    -target "${arch}-apple-macosx${min_macos}" \
+    -module-name SpotiSaverBundle \
+    -emit-library \
+    -Xlinker -bundle \
+    -Xlinker -platform_version -Xlinker macos -Xlinker "$min_macos" -Xlinker "$sdk_version" \
+    -framework ScreenSaver \
+    -framework AppKit \
+    -framework QuartzCore \
+    -framework Foundation \
+    -o "$saver_staging/Contents/MacOS/SpotiSaver" \
+    "$root"/Sources/SpotiSaverCore/*.swift \
+    "$root"/Sources/SpotiSaverBundle/*.swift
+
+# Generate crisp squircle mosaic thumbnail for macOS Screen Saver picker.
+python3 - "$saver_staging/Contents/Resources" <<'PY'
+import os, struct, zlib, sys
+
+out_dir = sys.argv[1]
+
+def write_png(path, width, height, pixels):
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+    raw = bytearray()
+    for y in range(height):
+        raw.append(0)
+        raw.extend(pixels[y * width * 4 : (y + 1) * width * 4])
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b"")
+    with open(path, "wb") as f:
+        f.write(png)
+
+def render_thumb(w, h):
+    buf = bytearray(w * h * 4)
+    # Obsidian background
+    for i in range(0, len(buf), 4):
+        buf[i], buf[i+1], buf[i+2], buf[i+3] = 11, 12, 14, 255
+    colors = [
+        (236, 76, 98), (36, 142, 234), (42, 184, 114), (242, 148, 48), (152, 84, 238),
+        (220, 62, 142), (38, 168, 174), (210, 164, 82), (88, 102, 236), (230, 96, 64),
+        (118, 184, 72), (56, 128, 184), (194, 62, 76), (98, 68, 148), (66, 158, 138),
+    ]
+    rows, cols = 3, 5
+    gap = max(3, int(h * 0.05))
+    tile = int((h - gap * (rows + 1)) / rows)
+    ox = (w - (cols * tile + (cols - 1) * gap)) // 2
+    oy = (h - (rows * tile + (rows - 1) * gap)) // 2
+    rad = max(2, int(tile * 0.18))
+
+    for r in range(rows):
+        for c in range(cols):
+            cr, cg, cb = colors[(r * cols + c) % len(colors)]
+            x0, y0 = ox + c * (tile + gap), oy + r * (tile + gap)
+            for py in range(tile):
+                for px in range(tile):
+                    # Rounded corner mask
+                    dx = max(0, rad - px, px - (tile - 1 - rad))
+                    dy = max(0, rad - py, py - (tile - 1 - rad))
+                    if dx * dx + dy * dy > rad * rad:
+                        continue
+                    gx, gy = x0 + px, y0 + py
+                    if 0 <= gx < w and 0 <= gy < h:
+                        t = (px + py) / max(1, 2 * tile)
+                        rr = int(cr * (1.0 - 0.35 * t))
+                        gg = int(cg * (1.0 - 0.35 * t))
+                        bb = int(cb * (1.0 - 0.35 * t))
+                        idx = (gy * w + gx) * 4
+                        buf[idx], buf[idx+1], buf[idx+2], buf[idx+3] = rr, gg, bb, 255
+    return buf
+
+write_png(os.path.join(out_dir, "thumbnail.png"), 90, 58, render_thumb(90, 58))
+write_png(os.path.join(out_dir, "thumbnail@2x.png"), 180, 116, render_thumb(180, 116))
+PY
+
+codesign --force --sign - "$saver_staging"
+codesign --verify --deep --strict "$saver_staging"
+
+echo "==> Assembling SpotiSaver.app..."
+app_staging="$work/SpotiSaver.app"
+rm -rf "$app_staging"
+mkdir -p "$app_staging/Contents/MacOS" "$app_staging/Contents/Resources"
+cp "$app_bin" "$app_staging/Contents/MacOS/SpotiSaver"
+cp "$root/Packaging/App-Info.plist" "$app_staging/Contents/Info.plist"
+ditto "$saver_staging" "$app_staging/Contents/Resources/SpotiSaver.saver"
+
+codesign --force --sign - "$app_staging/Contents/Resources/SpotiSaver.saver"
+codesign --force --sign - "$app_staging"
+codesign --verify --deep --strict "$app_staging"
+
+echo "==> Build complete:"
+echo "    App:   $app_staging"
+echo "    Saver: $saver_staging"
