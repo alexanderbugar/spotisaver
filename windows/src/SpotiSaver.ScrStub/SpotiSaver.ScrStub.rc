@@ -1,0 +1,7 @@
+#include <windows.h>
+
+// Windows Screen Saver Settings (desk.cpl) reads string ID 1 (IDS_DESCRIPTION) for the dropdown name.
+STRINGTABLE
+BEGIN
+    1 "SpotiSaver"
+END

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SpotiSaver.App.Windows.ScreenSaverWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:rendering="using:SpotiSaver.App.Rendering"
+    Title="SpotiSaver">
+    <Grid x:Name="RootGrid"
+          Background="Black"
+          PointerPressed="OnRootPointerPressed"
+          PointerMoved="OnRootPointerMoved"
+          KeyDown="OnRootKeyDown"
+          IsTabStop="True">
+        <rendering:MosaicCanvas x:Name="Canvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+
+        <Border x:Name="EmptyHintBanner"
+                Visibility="Collapsed"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="32,0,32,36"
+                Padding="18,10"
+                CornerRadius="12"
+                Background="#8C000000"
+                BorderBrush="#24FFFFFF"
+                BorderThickness="1">
+            <TextBlock Text="Open SpotiSaver to connect Spotify and sync your album art"
+                       Foreground="#B8FFFFFF"
+                       FontSize="14"
+                       FontWeight="Medium"
+                       TextAlignment="Center" />
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SpotiSaver.App.Views.MusicSourcePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:localControls="using:SpotiSaver.App.Controls">
+
+    <ScrollViewer Padding="28,16,28,28">
+        <StackPanel Spacing="6" MaxWidth="860">
+            <TextBlock Text="Music Source" Style="{ThemeResource TitleTextBlockStyle}" Margin="0,0,0,10" />
+
+            <TextBlock Text="Active Source" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,4,0,6" />
+
+            <controls:SettingsCard x:Name="SourceModeCard" Header="Artwork source">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE8D6;" />
+                </controls:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="SourceModeCombo" Width="210" SelectionChanged="OnSourceModeChanged">
+                    <ComboBoxItem Content="Top Songs" />
+                    <ComboBoxItem Content="All-Time History" />
+                    <ComboBoxItem Content="Saved Albums" />
+                    <ComboBoxItem Content="Liked Songs" />
+                    <ComboBoxItem Content="Combined Mix" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard x:Name="TopSongsRangeCard"
+                                   Header="Top Songs window"
+                                   Description="Rolling Spotify listening period used for Top Songs.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE787;" />
+                </controls:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="TopRangeCombo" Width="210" SelectionChanged="OnTopRangeChanged">
+                    <ComboBoxItem Content="Last 4 Weeks" />
+                    <ComboBoxItem Content="Last 6 Months" />
+                    <ComboBoxItem Content="Past Year" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <!-- Combined Mix Ingredients -->
+            <StackPanel x:Name="CombinedPanel" Spacing="6" Visibility="Collapsed">
+                <TextBlock Text="Combined Mix Ingredients" Style="{StaticResource SectionHeaderTextStyle}" />
+
+                <controls:SettingsCard x:Name="MixHistoryCard"
+                                       Header="All-Time History"
+                                       Description="Include ranked albums from your imported Spotify history.">
+                    <ToggleSwitch x:Name="MixHistoryToggle" OffContent="" OnContent="" Toggled="OnMixToggleChanged" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard Header="Top Songs"
+                                       Description="Include your recent Spotify Top Songs.">
+                    <ToggleSwitch x:Name="MixTopSongsToggle" OffContent="" OnContent="" Toggled="OnMixToggleChanged" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard Header="Saved Albums"
+                                       Description="Include albums saved in your Spotify library.">
+                    <ToggleSwitch x:Name="MixSavedAlbumsToggle" OffContent="" OnContent="" Toggled="OnMixToggleChanged" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard Header="Liked Songs"
+                                       Description="Include unique album covers from your Liked Songs.">
+                    <ToggleSwitch x:Name="MixLikedSongsToggle" OffContent="" OnContent="" Toggled="OnMixToggleChanged" />
+                </controls:SettingsCard>
+            </StackPanel>
+
+            <TextBlock Text="Sync &amp; Quota" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard Header="Album limit"
+                                   Description="Keeps your cache lean and treats Spotify's Personal tier quota gently.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE9D2;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Slider x:Name="MaxAlbumsSlider" Width="170" Minimum="24" Maximum="240" StepFrequency="12" ValueChanged="OnMaxAlbumsChanged" />
+                    <TextBlock x:Name="MaxAlbumsValueText" Width="44" TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Background refresh"
+                                   Description="Runs briefly via Windows Task Scheduler with 0 MB idle RAM between syncs.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE823;" />
+                </controls:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="BackgroundRefreshCombo" Width="160" SelectionChanged="OnBackgroundRefreshChanged">
+                    <ComboBoxItem Content="Off" />
+                    <ComboBoxItem Content="Daily" />
+                    <ComboBoxItem Content="Weekly" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard x:Name="RefreshCard" Header="Refresh mosaic">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE895;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <ProgressRing x:Name="SyncRing" Width="18" Height="18" IsActive="False" Visibility="Collapsed" />
+                    <Button x:Name="SyncNowButton" Content="Sync Now" Style="{ThemeResource AccentButtonStyle}" Click="OnSyncNowClick" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="4,10,0,0" VerticalAlignment="Center">
+                <localControls:SpotifyGlyph GlyphSize="13" />
+                <TextBlock Text="Album artwork and metadata provided by Spotify."
+                           FontSize="12"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

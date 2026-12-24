@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SpotiSaver.App.Views.AppearancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:views="using:SpotiSaver.App.Views">
+
+    <ScrollViewer Padding="28,16,28,28">
+        <StackPanel Spacing="6" MaxWidth="860">
+            <TextBlock Text="Appearance" Style="{ThemeResource TitleTextBlockStyle}" Margin="0,0,0,10" />
+
+            <views:LivePreviewCard />
+
+            <TextBlock Text="Tile Style" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard Header="Tile shape"
+                                   Description="Choose continuous squircles or a seamless edge-to-edge wall of covers.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xF0E2;" />
+                </controls:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="TileStyleCombo" Width="180" SelectionChanged="OnTileStyleChanged">
+                    <ComboBoxItem Content="Squircles" Tag="squircle" />
+                    <ComboBoxItem Content="Edge to Edge" Tag="edge_to_edge" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Rows"
+                                   Description="Number of album rows across the height of the display.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE80A;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Slider x:Name="RowsSlider" Width="170" Minimum="2" Maximum="8" StepFrequency="1" ValueChanged="OnRowsChanged" />
+                    <TextBlock x:Name="RowsValueText" Width="40" TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard x:Name="TileGapCard"
+                                   Header="Tile spacing"
+                                   Description="Gap between continuous squircle tiles.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE740;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Slider x:Name="GapSlider" Width="170" Minimum="4" Maximum="28" StepFrequency="1" ValueChanged="OnGapChanged" />
+                    <TextBlock x:Name="GapValueText" Width="48" TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard x:Name="CornerRadiusCard"
+                                   Header="Corner curvature"
+                                   Description="Continuous squircle roundness for each album cover.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE91F;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Slider x:Name="CornerSlider" Width="170" Minimum="6" Maximum="28" StepFrequency="1" ValueChanged="OnCornerChanged" />
+                    <TextBlock x:Name="CornerValueText" Width="48" TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard x:Name="BorderCard"
+                                   Header="Edge highlight"
+                                   Description="Trace each squircle with a delicate translucent rim.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE739;" />
+                </controls:SettingsCard.HeaderIcon>
+                <ToggleSwitch x:Name="BorderToggle" OffContent="" OnContent="" Toggled="OnBorderToggled" />
+            </controls:SettingsCard>
+
+            <TextBlock Text="Backdrop" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard Header="Canvas backdrop"
+                                   Description="Solid dark background tone behind rounded tiles.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE790;" />
+                </controls:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="BackdropCombo" Width="180" SelectionChanged="OnBackdropChanged">
+                    <ComboBoxItem Content="Obsidian" Tag="obsidian" />
+                    <ComboBoxItem Content="Pure Black" Tag="pure_black" />
+                    <ComboBoxItem Content="Studio Dark" Tag="warm_charcoal" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <TextBlock Text="Motion" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard Header="Transition style"
+                                   Description="Physical 3D spring flip, spring pop, or quiet crossfade.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE8AB;" />
+                </controls:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="MotionStyleCombo" Width="180" SelectionChanged="OnMotionStyleChanged">
+                    <ComboBoxItem Content="Spring Flip" Tag="spring_flip" />
+                    <ComboBoxItem Content="Spring Pop" Tag="spring_scale" />
+                    <ComboBoxItem Content="Crossfade" Tag="crossfade" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Swap interval"
+                                   Description="Seconds between tile transitions.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE916;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Slider x:Name="IntervalSlider" Width="170" Minimum="1.5" Maximum="12.0" StepFrequency="0.5" ValueChanged="OnIntervalChanged" />
+                    <TextBlock x:Name="IntervalValueText" Width="48" TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Spring tempo"
+                                   Description="Adjust how briskly tiles turn and settle (0.6× floaty to 1.5× snappy).">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE945;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Slider x:Name="SpringEnergySlider" Width="170" Minimum="0.6" Maximum="1.5" StepFrequency="0.05" ValueChanged="OnSpringEnergyChanged" />
+                    <TextBlock x:Name="SpringEnergyValueText" Width="48" TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Reset appearance"
+                                   Description="Return tile shape, spacing, and spring motion to defaults.">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE777;" />
+                </controls:SettingsCard.HeaderIcon>
+                <Button Content="Reset Defaults" Click="OnResetDefaultsClick" />
+            </controls:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SpotiSaver.App.Views.HistoryImportPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls">
+
+    <ScrollViewer Padding="28,16,28,28">
+        <StackPanel Spacing="6" MaxWidth="860">
+            <TextBlock Text="History Import" Style="{ThemeResource TitleTextBlockStyle}" Margin="0,0,0,10" />
+
+            <TextBlock Text="Extended Streaming History" Style="{StaticResource SectionHeaderTextStyle}" Margin="0,4,0,6" />
+
+            <Border x:Name="DropZone"
+                    AllowDrop="True"
+                    DragOver="OnDragOver"
+                    Drop="OnDrop"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1.5"
+                    CornerRadius="8"
+                    Padding="24">
+                <StackPanel Spacing="10" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE898;" FontSize="28" Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" />
+                    <TextBlock Text="Drop Spotify Extended Streaming History JSON files or folder here"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               TextAlignment="Center" />
+                    <TextBlock Text="Look for Streaming_History_Audio_*.json from your Spotify Privacy Settings export. Everything is parsed locally on this PC."
+                               FontSize="13"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               MaxWidth="480"
+                               TextAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,6,0,0">
+                        <Button x:Name="ChooseFilesButton" Content="Choose JSON Files..." Style="{ThemeResource AccentButtonStyle}" Click="OnChooseFilesClick" />
+                        <Button x:Name="ChooseFolderButton" Content="Choose Folder..." Click="OnChooseFolderClick" />
+                        <ProgressRing x:Name="ImportRing" Width="20" Height="20" IsActive="False" Visibility="Collapsed" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel x:Name="SummaryPanel" Spacing="6" Visibility="Collapsed">
+                <TextBlock Text="Imported Summary" Style="{StaticResource SectionHeaderTextStyle}" />
+
+                <controls:SettingsCard x:Name="StreamsCard" Header="Streams analyzed">
+                    <TextBlock x:Name="StreamsCountText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard Header="Ranked catalog" Description="Stored locally to rank your lifetime top covers.">
+                    <TextBlock x:Name="CatalogCountText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Name="DateSpanCard" Header="Date span">
+                    <TextBlock x:Name="DateSpanText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </controls:SettingsCard>
+            </StackPanel>
+
+            <TextBlock Text="Ranking Options" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard Header="Group history by" Description="Rank your all-time history by Top Albums or Top Songs.">
+                <ComboBox x:Name="GroupingCombo" Width="180" SelectionChanged="OnGroupingChanged">
+                    <ComboBoxItem Content="Top Albums" />
+                    <ComboBoxItem Content="Top Songs" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Rank history by" Description="Order all-time favorites by total listening time or play count.">
+                <ComboBox x:Name="RankingCombo" Width="180" SelectionChanged="OnRankingChanged">
+                    <ComboBoxItem Content="Listening Time" />
+                    <ComboBoxItem Content="Play Count" />
+                </ComboBox>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Ignore skips under" Description="Minimum playback duration counted as a listen during import.">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Slider x:Name="MinPlaySlider" Width="170" Minimum="0" Maximum="90" StepFrequency="5" ValueChanged="OnMinPlayChanged" />
+                    <TextBlock x:Name="MinPlayValueText" Width="44" TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </controls:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

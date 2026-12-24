@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SpotiSaver.App.Views.OverviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:views="using:SpotiSaver.App.Views">
+
+    <ScrollViewer Padding="28,16,28,28">
+        <StackPanel Spacing="6" MaxWidth="860">
+            <TextBlock Text="Overview" Style="{ThemeResource TitleTextBlockStyle}" Margin="0,0,0,10" />
+
+            <views:LivePreviewCard />
+
+            <TextBlock Text="Windows 11 Screen Saver" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard x:Name="InstallCard" Header="Screen saver registration">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE7F4;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock x:Name="InstallStatusText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button x:Name="InstallButton" Style="{ThemeResource AccentButtonStyle}" Click="OnInstallClick" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Windows Screen Saver Settings"
+                                   Description="Configure idle wait time and lock-on-resume in Windows Control Panel (desk.cpl).">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE713;" />
+                </controls:SettingsCard.HeaderIcon>
+                <Button Content="Open Screen Saver Settings..." Click="OnOpenWindowsSettingsClick" />
+            </controls:SettingsCard>
+
+            <TextBlock Text="Library &amp; Connection" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard x:Name="ConnectionCard" Header="Spotify connection">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE774;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock x:Name="ConnectionStatusText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button x:Name="SetupSpotifyButton" Content="Set Up Spotify..." Click="OnSetupSpotifyClick" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard x:Name="SyncCard" Header="Sync album covers">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE895;" />
+                </controls:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <ProgressRing x:Name="SyncRing" Width="18" Height="18" IsActive="False" Visibility="Collapsed" />
+                    <Button x:Name="SyncNowButton" Content="Sync Now" Click="OnSyncNowClick" />
+                </StackPanel>
+            </controls:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

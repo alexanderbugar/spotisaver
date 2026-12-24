@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SpotiSaver.App.Views.SpotifyPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:localControls="using:SpotiSaver.App.Controls">
+
+    <ScrollViewer Padding="28,16,28,28">
+        <StackPanel Spacing="6" MaxWidth="860">
+            <TextBlock Text="Spotify" Style="{ThemeResource TitleTextBlockStyle}" Margin="0,0,0,10" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,6" VerticalAlignment="Center">
+                <localControls:SpotifyGlyph GlyphSize="15" />
+                <TextBlock Text="Personal App (PKCE)" FontSize="14" FontWeight="SemiBold" />
+            </StackPanel>
+
+            <controls:SettingsCard Header="Spotify Client ID"
+                                   Description="Found in your app's Settings at developer.spotify.com/dashboard. No Client Secret is needed because SpotiSaver uses PKCE.">
+                <TextBox x:Name="ClientIdBox"
+                         Width="280"
+                         PlaceholderText="Paste Client ID"
+                         FontFamily="Consolas"
+                         TextChanged="OnClientIdChanged" />
+            </controls:SettingsCard>
+
+            <controls:SettingsCard Header="Redirect URI"
+                                   Description="Add this exact loopback URI under Redirect URIs in your Spotify Developer Dashboard app settings.">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock x:Name="RedirectUriText"
+                               FontFamily="Consolas"
+                               FontSize="12"
+                               IsTextSelectionEnabled="True"
+                               VerticalAlignment="Center"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button x:Name="CopyRedirectButton" Content="Copy" Click="OnCopyRedirectClick" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <controls:SettingsCard x:Name="AccountCard" Header="Spotify account">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <TextBlock x:Name="AccountStatusText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button x:Name="CancelSignInButton" Content="Cancel" Visibility="Collapsed" Click="OnCancelSignInClick" />
+                    <Button x:Name="SignOutButton" Content="Sign Out" Visibility="Collapsed" Click="OnSignOutClick" />
+                    <Button x:Name="SignInButton" Content="Sign In with Spotify..." Style="{ThemeResource AccentButtonStyle}" Click="OnSignInClick" />
+                </StackPanel>
+            </controls:SettingsCard>
+
+            <TextBlock Text="Personal tier apps require Spotify Premium on the app owner's account and request only user-top-read and user-library-read scopes. Tokens are encrypted with Windows DPAPI under your user profile."
+                       FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       Margin="4,6,4,0" />
+
+            <TextBlock Text="Dashboard Setup" Style="{StaticResource SectionHeaderTextStyle}" />
+
+            <controls:SettingsCard Header="Spotify Developer Dashboard"
+                                   Description="Open your dashboard to confirm your app's Web API tier and add the Redirect URI above.">
+                <Button Content="Open Dashboard..." Click="OnOpenDashboardClick" />
+            </controls:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

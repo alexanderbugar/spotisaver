@@ -1,0 +1,38 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35506.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpotiSaver.Core", "src\SpotiSaver.Core\SpotiSaver.Core.csproj", "{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpotiSaver.App", "src\SpotiSaver.App\SpotiSaver.App.csproj", "{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|ARM64 = Debug|ARM64
+		Debug|x64 = Debug|x64
+		Release|ARM64 = Release|ARM64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Debug|ARM64.Build.0 = Debug|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Debug|x64.ActiveCfg = Debug|x64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Debug|x64.Build.0 = Debug|x64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Release|ARM64.ActiveCfg = Release|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Release|ARM64.Build.0 = Release|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Release|x64.ActiveCfg = Release|x64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1001}.Release|x64.Build.0 = Release|x64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Debug|ARM64.Build.0 = Debug|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Debug|x64.ActiveCfg = Debug|x64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Debug|x64.Build.0 = Debug|x64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Release|ARM64.ActiveCfg = Release|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Release|ARM64.Build.0 = Release|ARM64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Release|x64.ActiveCfg = Release|x64
+		{7F52C6A1-4E93-4D62-9A28-3C1F8B7E1002}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
